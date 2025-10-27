@@ -1,28 +1,36 @@
 package se.webshop.models;
 
-public class Clothes extends Product{
-    private String Size;
+public class Clothes extends Product {
+    private String size;
 
+    //Clothes Constructor
     public Clothes(String articleNumber, String title, double price, String description, String size) {
         super(articleNumber, title, price, description);
-        Size = size;
+        setSize(size);
     }
 
+    // Get and Set "size"
     public String getSize() {
-        return Size;
+        return size;
     }
 
     public void setSize(String size) {
-        Size = size;
+        if (size == null || size.trim().isEmpty()) {
+            throw new IllegalArgumentException("Size cannot be blank");
+        }
+        this.size = size.trim();
     }
 
-
+    // Category override
     @Override
     public String category() {
-        return "Clothes";
+        return "CLOTHES";
     }
 
+    // ToString override
+    @Override
     public String toString() {
-        return super.toString() + ", Size=" + Size;
+        return  String.format("Product Type: %-10s | %s | Size: %-25s",
+                category(), super.toString(), size);
     }
 }

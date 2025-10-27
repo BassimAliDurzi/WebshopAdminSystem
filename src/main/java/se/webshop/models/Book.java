@@ -1,28 +1,36 @@
 package se.webshop.models;
 
-public class Book extends Product{
+public class Book extends Product {
     private String author;
 
-    public Book(String articleNumber, String title, String description, double price, String author) {
+    // Book Constructor
+    public Book(String articleNumber, String title, double price, String description, String author) {
         super(articleNumber, title, price, description);
-        this.author = author;
+        setAuthor(author);
     }
 
+    // Get And Set "author"
     public String getAuthor() {
         return author;
     }
 
     public void setAuthor(String author) {
-        this.author = author;
+        if (author == null || author.trim().isEmpty()) {
+            throw new IllegalArgumentException("Author cannot be blank");
+        }
+        this.author = author.trim();
     }
 
+    // Category override
     @Override
     public String category() {
-        return "Book";
+        return "BOOK";
     }
 
+    // ToString override
     @Override
     public String toString() {
-        return super.toString();
+        return  String.format("Product Type: %-10s | %s | Author: %-25s",
+                category(), super.toString(), author);
     }
 }
